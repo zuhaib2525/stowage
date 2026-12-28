@@ -32,7 +32,7 @@ PYBIND11_MODULE(_native, m) {
       [](const std::vector<Row>& rows, Bytes alignment, double time_limit, unsigned threads,
          std::uint64_t seed) {
         const std::vector<Buffer> buffers = to_buffers(rows);
-        const py::gil_scoped_release release;
+        const py::gil_scoped_release unlocked;
         return make_plan(
             buffers,
             {.alignment = alignment, .time_limit = time_limit, .threads = threads, .seed = seed});

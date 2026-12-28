@@ -57,8 +57,32 @@ def test_plan_covers_the_peak_and_nothing_overlaps():
     arena = trace.plan()
     assert trace.peak <= arena.lower_bound <= arena.size
     rounded = [(begin, end, -(-size // 64) * 64) for begin, end, size in trace.temporary]
-    offsets = _native.make_plan(trace.temporary, 64, 1.0, 1, 0).offsets
-    assert _native.checked_height(rounded, offsets) == arena.size
+    assert _native.checked_height(rounded, arena.offsets) == arena.size
+    assert all(offset % 64 == 0 for offset in arena.offsets)
+
+
+def test_a_saved_plan_serves_a_new_program_from_its_first_step(tmp_path):
+    _, step = make_step()
+    step()
+    _, trace = stowage.record(step)
+    trace.plan().save(tmp_path / "step.json")
+
+    expected_model, expected_step = make_step(seed=1)
+    for _ in range(3):
+        expected_step()
+    model, step = make_step(seed=1)
+    arena = stowage.Arena.load(tmp_path / "step.json")
+    for i in range(3):
+        with arena:
+            step()
+        # The first step also creates the momentum buffers, which the plan does not have.
+        assert arena.last.unplanned == 0 or i == 0
+        assert arena.last.planned > 30
+    assert torch.equal(weights(model), weights(expected_model))
+
+    (tmp_path / "other.json").write_text("[1, 2]")
+    with pytest.raises(ValueError, match="not a plan"):
+        stowage.Arena.load(tmp_path / "other.json")
 
 
 def test_a_different_run_is_still_correct():

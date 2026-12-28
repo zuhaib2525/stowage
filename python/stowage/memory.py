@@ -1,5 +1,8 @@
 import functools
+import json
 from dataclasses import dataclass
+from os import PathLike
+from pathlib import Path
 from typing import Any, Callable, NamedTuple
 
 from . import _native
@@ -42,7 +45,8 @@ class Trace:
 
     def plan(self, time_limit: float = 10.0, threads: int = 1, seed: int = 0) -> "Arena":
         """Give every temporary allocation a fixed place in a single block of memory."""
-        return Arena(self, _native.make_plan(self.temporary, ALIGNMENT, time_limit, threads, seed))
+        plan = _native.make_plan(self.temporary, ALIGNMENT, time_limit, threads, seed)
+        return Arena(self, plan.offsets, plan.lower_bound)
 
 
 def record(function: Callable, *args, **kwargs) -> tuple[Any, Trace]:
@@ -67,14 +71,31 @@ class Arena:
     is still taken, so a different run is slower but never wrong.
     """
 
-    def __init__(self, trace: Trace, plan: "_native.Plan"):
+    def __init__(self, trace: Trace, offsets: list[int], lower_bound: int):
+        rounded = [(begin, end, -(-size // ALIGNMENT) * ALIGNMENT)
+                   for begin, end, size in trace.temporary]
         self.trace = trace
-        self.size: int = plan.height
-        self.lower_bound: int = plan.lower_bound
+        self.offsets = offsets  # of trace.temporary, in the same order
+        self.size: int = _native.checked_height(rounded, offsets)
+        self.lower_bound = lower_bound
         self.last: Replay | None = None
-        places = iter(plan.offsets)
-        offsets = [next(places) if end >= 0 else -1 for _, end, _ in trace.allocations]
-        self._native = _native.Arena([size for _, _, size in trace.allocations], offsets, self.size)
+        places = iter(offsets)
+        script = [next(places) if end >= 0 else -1 for _, end, _ in trace.allocations]
+        self._native = _native.Arena([size for _, _, size in trace.allocations], script, self.size)
+
+    def save(self, path: str | PathLike) -> None:
+        """Write the plan to a file, so that another process can start with it."""
+        Path(path).write_text(json.dumps({
+            "stowage_plan": 1, "allocations": self.trace.allocations, "offsets": self.offsets,
+            "lower_bound": self.lower_bound}))
+
+    @staticmethod
+    def load(path: str | PathLike) -> "Arena":
+        content = json.loads(Path(path).read_text())
+        if not isinstance(content, dict) or content.get("stowage_plan") != 1:
+            raise ValueError(f"{path} is not a plan written by this version of stowage")
+        trace = Trace([tuple(a) for a in content["allocations"]])
+        return Arena(trace, content["offsets"], content["lower_bound"])
 
     @property
     def optimal(self) -> bool:

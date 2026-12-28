@@ -19,12 +19,14 @@ HERE = pathlib.Path(__file__).parent
 
 
 def seconds(command, limit):
+    """Wall time, or None if the program failed or ran out of time, and its output."""
     start = time.perf_counter()
     try:
         done = subprocess.run(command, capture_output=True, text=True, timeout=limit + 5)
     except subprocess.TimeoutExpired:
         return None, ""
-    return time.perf_counter() - start, done.stdout + done.stderr
+    taken = time.perf_counter() - start
+    return (taken if done.returncode == 0 else None), done.stdout + done.stderr
 
 
 def main():

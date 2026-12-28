@@ -1,0 +1,471 @@
+{
+ "cpu": "Intel(R) Xeon(R) Processor @ 2.10GHz",
+ "system": "Linux-6.18.44-fc-v5796-x86_64-with-glibc2.39",
+ "torch": "2.16.0+cu132",
+ "torchvision": "0.29.2+cu132",
+ "steps": 10,
+ "workloads": {
+  "resnet50 train": {
+   "plan": {
+    "plan_seconds": 1.5142298310001934,
+    "arena": 739331584,
+    "lower_bound": 739331584,
+    "allocations": 1693,
+    "requested": 4629501844,
+    "peak": 739331492,
+    "first_fit_time": 825611008,
+    "first_fit_size": 742026752,
+    "first_fit_area": 743085568,
+    "first_fit_lifetime": 757978624
+   },
+   "default": [
+    {
+     "step_seconds": 1.8900625589999436,
+     "peak_resident": 1959313408,
+     "idle_resident": 809771008,
+     "threads": 2,
+     "faults_per_step": 75377.0,
+     "unplanned": null
+    },
+    {
+     "step_seconds": 1.8420674745002543,
+     "peak_resident": 2028912640,
+     "idle_resident": 809500672,
+     "threads": 2,
+     "faults_per_step": 76633.7,
+     "unplanned": null
+    },
+    {
+     "step_seconds": 1.6414880070005893,
+     "peak_resident": 2042175488,
+     "idle_resident": 809705472,
+     "threads": 2,
+     "faults_per_step": 87149.7,
+     "unplanned": null
+    }
+   ],
+   "planned": [
+    {
+     "step_seconds": 1.973478443499971,
+     "peak_resident": 1677684736,
+     "idle_resident": 810360832,
+     "threads": 2,
+     "faults_per_step": 0.7,
+     "unplanned": 0
+    },
+    {
+     "step_seconds": 1.5863787749999574,
+     "peak_resident": 1677582336,
+     "idle_resident": 810205184,
+     "threads": 2,
+     "faults_per_step": 0.5,
+     "unplanned": 0
+    },
+    {
+     "step_seconds": 2.0419769209997867,
+     "peak_resident": 1677606912,
+     "idle_resident": 810278912,
+     "threads": 2,
+     "faults_per_step": 0.5,
+     "unplanned": 0
+    }
+   ]
+  },
+  "vit_b_16 train": {
+   "plan": {
+    "plan_seconds": 0.07459042899972701,
+    "arena": 490014976,
+    "lower_bound": 490014976,
+    "allocations": 1066,
+    "requested": 2225513064,
+    "peak": 490012580,
+    "first_fit_time": 501504256,
+    "first_fit_size": 493685184,
+    "first_fit_area": 532361408,
+    "first_fit_lifetime": 570950400
+   },
+   "default": [
+    {
+     "step_seconds": 3.3238441959997544,
+     "peak_resident": 2052898816,
+     "idle_resident": 1053093888,
+     "threads": 2,
+     "faults_per_step": 0.2,
+     "unplanned": null
+    },
+    {
+     "step_seconds": 2.1161437420000766,
+     "peak_resident": 2047852544,
+     "idle_resident": 1053020160,
+     "threads": 2,
+     "faults_per_step": 0.2,
+     "unplanned": null
+    },
+    {
+     "step_seconds": 2.0751339624998764,
+     "peak_resident": 2044473344,
+     "idle_resident": 1052897280,
+     "threads": 2,
+     "faults_per_step": 0.2,
+     "unplanned": null
+    }
+   ],
+   "planned": [
+    {
+     "step_seconds": 2.809557985000083,
+     "peak_resident": 1925156864,
+     "idle_resident": 1053483008,
+     "threads": 2,
+     "faults_per_step": 1.1,
+     "unplanned": 0
+    },
+    {
+     "step_seconds": 2.0057377779999115,
+     "peak_resident": 1925124096,
+     "idle_resident": 1053499392,
+     "threads": 2,
+     "faults_per_step": 1.2,
+     "unplanned": 0
+    },
+    {
+     "step_seconds": 2.2030505989996527,
+     "peak_resident": 1925177344,
+     "idle_resident": 1053523968,
+     "threads": 2,
+     "faults_per_step": 1.2,
+     "unplanned": 0
+    }
+   ]
+  },
+  "densenet121 train": {
+   "plan": {
+    "plan_seconds": 10.112025122000887,
+    "arena": 1046964480,
+    "lower_bound": 1045695232,
+    "allocations": 3922,
+    "requested": 5337837080,
+    "peak": 1045695140,
+    "first_fit_time": 1056996480,
+    "first_fit_size": 1046964480,
+    "first_fit_area": 1049050880,
+    "first_fit_lifetime": 1057598208
+   },
+   "default": [
+    {
+     "step_seconds": 1.3389587384999686,
+     "peak_resident": 2023337984,
+     "idle_resident": 740368384,
+     "threads": 2,
+     "faults_per_step": 0.1,
+     "unplanned": null
+    },
+    {
+     "step_seconds": 1.4677295360002063,
+     "peak_resident": 2024488960,
+     "idle_resident": 740372480,
+     "threads": 2,
+     "faults_per_step": 49.1,
+     "unplanned": null
+    },
+    {
+     "step_seconds": 1.5844977890005794,
+     "peak_resident": 2022858752,
+     "idle_resident": 740540416,
+     "threads": 2,
+     "faults_per_step": 0.1,
+     "unplanned": null
+    }
+   ],
+   "planned": [
+    {
+     "step_seconds": 1.1787563815000794,
+     "peak_resident": 1858482176,
+     "idle_resident": 742109184,
+     "threads": 2,
+     "faults_per_step": 0.8,
+     "unplanned": 0
+    },
+    {
+     "step_seconds": 1.4590743139997358,
+     "peak_resident": 1858412544,
+     "idle_resident": 742129664,
+     "threads": 2,
+     "faults_per_step": 0.7,
+     "unplanned": 0
+    },
+    {
+     "step_seconds": 1.8798180349999711,
+     "peak_resident": 1858420736,
+     "idle_resident": 742072320,
+     "threads": 2,
+     "faults_per_step": 0.6,
+     "unplanned": 0
+    }
+   ]
+  },
+  "mobilenet_v3_large train": {
+   "plan": {
+    "plan_seconds": 0.17966454699944734,
+    "arena": 361102592,
+    "lower_bound": 361102592,
+    "allocations": 1880,
+    "requested": 1829100476,
+    "peak": 361101284,
+    "first_fit_time": 387349184,
+    "first_fit_size": 362462400,
+    "first_fit_area": 363182080,
+    "first_fit_lifetime": 370561664
+   },
+   "default": [
+    {
+     "step_seconds": 0.3763268254997456,
+     "peak_resident": 1314738176,
+     "idle_resident": 729567232,
+     "threads": 2,
+     "faults_per_step": 627.3,
+     "unplanned": null
+    },
+    {
+     "step_seconds": 0.5129453014997125,
+     "peak_resident": 1319018496,
+     "idle_resident": 729636864,
+     "threads": 2,
+     "faults_per_step": 0.2,
+     "unplanned": null
+    },
+    {
+     "step_seconds": 0.4134394299999258,
+     "peak_resident": 1318813696,
+     "idle_resident": 729509888,
+     "threads": 2,
+     "faults_per_step": 627.3,
+     "unplanned": null
+    }
+   ],
+   "planned": [
+    {
+     "step_seconds": 0.3883644084999105,
+     "peak_resident": 1145487360,
+     "idle_resident": 730222592,
+     "threads": 2,
+     "faults_per_step": 0.5,
+     "unplanned": 0
+    },
+    {
+     "step_seconds": 0.41611062650008535,
+     "peak_resident": 1145561088,
+     "idle_resident": 730382336,
+     "threads": 2,
+     "faults_per_step": 0.6,
+     "unplanned": 0
+    },
+    {
+     "step_seconds": 0.4091955399994731,
+     "peak_resident": 1145622528,
+     "idle_resident": 730361856,
+     "threads": 2,
+     "faults_per_step": 0.5,
+     "unplanned": 0
+    }
+   ]
+  },
+  "resnet50 infer": {
+   "plan": {
+    "plan_seconds": 0.0030722139999852516,
+    "arena": 89915392,
+    "lower_bound": 89915392,
+    "allocations": 378,
+    "requested": 1519497868,
+    "peak": 89915392,
+    "first_fit_time": 109182976,
+    "first_fit_size": 89915392,
+    "first_fit_area": 89915392,
+    "first_fit_lifetime": 89915392
+   },
+   "default": [
+    {
+     "step_seconds": 0.4233757174997663,
+     "peak_resident": 985669632,
+     "idle_resident": 807096320,
+     "threads": 2,
+     "faults_per_step": 0.0,
+     "unplanned": null
+    },
+    {
+     "step_seconds": 0.4058327685002041,
+     "peak_resident": 973021184,
+     "idle_resident": 807288832,
+     "threads": 2,
+     "faults_per_step": 0.0,
+     "unplanned": null
+    },
+    {
+     "step_seconds": 0.37743122750043767,
+     "peak_resident": 985772032,
+     "idle_resident": 807202816,
+     "threads": 2,
+     "faults_per_step": 0.0,
+     "unplanned": null
+    }
+   ],
+   "planned": [
+    {
+     "step_seconds": 0.46706792649956697,
+     "peak_resident": 910544896,
+     "idle_resident": 807477248,
+     "threads": 2,
+     "faults_per_step": 0.0,
+     "unplanned": 0
+    },
+    {
+     "step_seconds": 0.49568048399987674,
+     "peak_resident": 910540800,
+     "idle_resident": 807469056,
+     "threads": 2,
+     "faults_per_step": 0.1,
+     "unplanned": 0
+    },
+    {
+     "step_seconds": 0.6158935055000256,
+     "peak_resident": 910430208,
+     "idle_resident": 807350272,
+     "threads": 2,
+     "faults_per_step": 0.1,
+     "unplanned": 0
+    }
+   ]
+  },
+  "efficientnet_b0 infer": {
+   "plan": {
+    "plan_seconds": 0.0030024020006749197,
+    "arena": 93130112,
+    "lower_bound": 93130112,
+    "allocations": 565,
+    "requested": 956058828,
+    "peak": 93130112,
+    "first_fit_time": 102760448,
+    "first_fit_size": 93130112,
+    "first_fit_area": 93130112,
+    "first_fit_lifetime": 96538624
+   },
+   "default": [
+    {
+     "step_seconds": 0.11956932899965977,
+     "peak_resident": 905969664,
+     "idle_resident": 726761472,
+     "threads": 2,
+     "faults_per_step": 0.0,
+     "unplanned": null
+    },
+    {
+     "step_seconds": 0.12653787950011974,
+     "peak_resident": 905723904,
+     "idle_resident": 726515712,
+     "threads": 2,
+     "faults_per_step": 0.0,
+     "unplanned": null
+    },
+    {
+     "step_seconds": 0.11772276749979937,
+     "peak_resident": 912318464,
+     "idle_resident": 726609920,
+     "threads": 2,
+     "faults_per_step": 0.0,
+     "unplanned": null
+    }
+   ],
+   "planned": [
+    {
+     "step_seconds": 0.14235547799989945,
+     "peak_resident": 835997696,
+     "idle_resident": 726867968,
+     "threads": 2,
+     "faults_per_step": 0.1,
+     "unplanned": 0
+    },
+    {
+     "step_seconds": 0.11142087349981011,
+     "peak_resident": 835964928,
+     "idle_resident": 726839296,
+     "threads": 2,
+     "faults_per_step": 0.1,
+     "unplanned": 0
+    },
+    {
+     "step_seconds": 0.13679961949992503,
+     "peak_resident": 835899392,
+     "idle_resident": 726769664,
+     "threads": 2,
+     "faults_per_step": 0.1,
+     "unplanned": 0
+    }
+   ]
+  },
+  "deeplabv3_mobilenet_v3_large infer": {
+   "plan": {
+    "plan_seconds": 0.00273148299947934,
+    "arena": 32114944,
+    "lower_bound": 32114944,
+    "allocations": 513,
+    "requested": 422879404,
+    "peak": 32114944,
+    "first_fit_time": 38535168,
+    "first_fit_size": 32114944,
+    "first_fit_area": 32114944,
+    "first_fit_lifetime": 33316864
+   },
+   "default": [
+    {
+     "step_seconds": 0.1056265324996275,
+     "peak_resident": 831754240,
+     "idle_resident": 754647040,
+     "threads": 2,
+     "faults_per_step": 0.0,
+     "unplanned": null
+    },
+    {
+     "step_seconds": 0.10363505650047955,
+     "peak_resident": 824954880,
+     "idle_resident": 754708480,
+     "threads": 2,
+     "faults_per_step": 0.0,
+     "unplanned": null
+    },
+    {
+     "step_seconds": 0.10040688749950277,
+     "peak_resident": 824971264,
+     "idle_resident": 754688000,
+     "threads": 2,
+     "faults_per_step": 0.0,
+     "unplanned": null
+    }
+   ],
+   "planned": [
+    {
+     "step_seconds": 0.10761422199948356,
+     "peak_resident": 822771712,
+     "idle_resident": 754933760,
+     "threads": 2,
+     "faults_per_step": 0.0,
+     "unplanned": 0
+    },
+    {
+     "step_seconds": 0.10086550850019194,
+     "peak_resident": 822681600,
+     "idle_resident": 754847744,
+     "threads": 2,
+     "faults_per_step": 0.0,
+     "unplanned": 0
+    },
+    {
+     "step_seconds": 0.10402439849985967,
+     "peak_resident": 822648832,
+     "idle_resident": 754814976,
+     "threads": 2,
+     "faults_per_step": 0.0,
+     "unplanned": 0
+    }
+   ]
+  }
+ }
+}

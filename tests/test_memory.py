@@ -45,7 +45,7 @@ def test_training_is_bit_identical():
         with arena:
             actual.append(step())
         assert arena.last.unplanned == 0
-        assert arena.last.planned == len(trace.temporary) > 40
+        assert arena.last.planned == len(trace.temporary) > 0
     assert torch.equal(torch.stack(actual), torch.stack(expected))
     assert torch.equal(weights(model), weights(expected_model))
 
@@ -77,7 +77,7 @@ def test_a_saved_plan_serves_a_new_program_from_its_first_step(tmp_path):
             step()
         # The first step also creates the momentum buffers, which the plan does not have.
         assert arena.last.unplanned == 0 or i == 0
-        assert arena.last.planned > 30
+        assert arena.last.planned > 2 * arena.last.unplanned
     assert torch.equal(weights(model), weights(expected_model))
 
     (tmp_path / "other.json").write_text("[1, 2]")

@@ -30,10 +30,19 @@ if(CMAKE_SYSTEM_PROCESSOR MATCHES "^(x86_64|AMD64)$")
 endif()
 
 if(STOWAGE_BUILD_PYTHON)
+  find_package(Python REQUIRED COMPONENTS Interpreter Development.Module)
+  set(PYBIND11_FINDPYTHON ON)
   find_package(pybind11 CONFIG REQUIRED)
-  pybind11_add_module(_solver src/python.cc)
-  target_link_libraries(_solver PRIVATE stowage_solver)
-  install(TARGETS _solver DESTINATION stowage)
+  execute_process(
+    COMMAND "${Python_EXECUTABLE}" -c "import torch, os; print(os.path.dirname(torch.__file__))"
+    OUTPUT_VARIABLE TORCH_DIR OUTPUT_STRIP_TRAILING_WHITESPACE COMMAND_ERROR_IS_FATAL ANY)
+  # Only c10 is used. find_package(Torch) would also ask for the CUDA toolkit when the
+  # installed PyTorch has CUDA support.
+  find_library(C10_LIBRARY c10 PATHS "${TORCH_DIR}/lib" NO_DEFAULT_PATH REQUIRED)
+  pybind11_add_module(_native src/python.cc src/allocator.cc)
+  target_include_directories(_native SYSTEM PRIVATE "${TORCH_DIR}/include")
+  target_link_libraries(_native PRIVATE stowage_solver "${C10_LIBRARY}")
+  install(TARGETS _native DESTINATION stowage)
 else()
   add_executable(stowage tools/stowage.cc)
   target_link_libraries(stowage PRIVATE stowage_solver)

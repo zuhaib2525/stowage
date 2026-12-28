@@ -1,0 +1,22 @@
+[build-system]
+requires = ["scikit-build-core>=0.10", "pybind11>=2.13", "torch>=2.4"]
+build-backend = "scikit_build_core.build"
+
+[project]
+name = "stowage"
+version = "0.1.0"
+description = "Run PyTorch CPU workloads inside one block of memory planned in advance"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { file = "LICENSE" }
+dependencies = ["torch>=2.4"]
+
+[project.optional-dependencies]
+test = ["pytest"]
+
+[tool.scikit-build]
+wheel.packages = ["python/stowage"]
+cmake.define.STOWAGE_BUILD_PYTHON = "ON"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
